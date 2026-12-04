@@ -36,7 +36,7 @@ test('liveChat as a string adds the loader to every page', async () => {
   assert.equal(scripts.length, 1);
   assert.equal(scripts[0][0], 'head-inline');
   assert.match(scripts[0][1], /"data-workspace":"ws_abc"/);
-  assert.match(scripts[0][1], /https:\/\/chat\.hibira\.io\/w\/v1\.js/);
+  assert.match(scripts[0][1], /https:\/\/api\.hibira\.io\/live-chat\/w\/v1\.js/);
   assert.match(virtual, /appKey: null/);
   assert.deepEqual(vite.optimizeDeps.exclude, ['@hibira-io/astro']);
   assert.equal(vite.optimizeDeps.include, undefined);
@@ -76,7 +76,7 @@ test('a bad workspace ID fails the build', async () => {
 
 test('resolvers', () => {
   assert.equal(resolveLiveChat(undefined, {}), null);
-  assert.deepEqual(resolveLiveChat({ workspace: 'ws_a', launcher: false }, {}), { workspace: 'ws_a', launcher: false, host: 'https://chat.hibira.io' });
+  assert.deepEqual(resolveLiveChat({ workspace: 'ws_a', launcher: false }, {}), { workspace: 'ws_a', launcher: false, host: 'https://api.hibira.io/live-chat' });
   assert.equal(resolveLiveChat('ws_a', { PUBLIC_HIBIRA_LIVECHAT_HOST: 'http://localhost:8080' }).host, 'http://localhost:8080');
   assert.equal(resolveRealtime({}, {}), null);
   assert.deepEqual(resolveRealtime({ key: 'pk' }, {}), { key: 'pk', options: {}, encrypted: false });

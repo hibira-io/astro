@@ -6,7 +6,7 @@ export { LIVECHAT_HOST, isWorkspace, liveChatAttributes, liveChatLoader } from '
 export type { LiveChatOptions, LiveChatIdentity, LiveChatUserInput } from './livechat.js';
 
 export interface HibiraLiveChatOptions extends Partial<LiveChatOptions> {
-  /** Live Chat origin; default https://chat.hibira.io (or PUBLIC_HIBIRA_LIVECHAT_HOST). */
+  /** Live Chat's widget address; default https://api.hibira.io/live-chat (or PUBLIC_HIBIRA_LIVECHAT_HOST). */
   host?: string;
 }
 

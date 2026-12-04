@@ -1,4 +1,4 @@
-/** https://chat.hibira.io */
+/** https://api.hibira.io/live-chat */
 export const LIVECHAT_HOST: string;
 
 export interface LiveChatOptions {
