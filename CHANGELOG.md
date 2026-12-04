@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Live Chat's widget loads from `https://api.hibira.io/live-chat` by default
+  (`liveChat.host`, `PUBLIC_HIBIRA_LIVECHAT_HOST`). `https://chat.hibira.io`
+  keeps working; sites with a CSP should allow `https://api.hibira.io`.
+
 ## 0.1.0
 
 First release, for Astro 4, 5, 6 and 7.

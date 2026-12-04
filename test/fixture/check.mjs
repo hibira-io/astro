@@ -1,5 +1,5 @@
 // Drives the built fixture in Chromium: the Live Chat widget (served from
-// WIDGET_FILE in place of https://chat.hibira.io/w/v1.js), signed-in
+// WIDGET_FILE in place of https://api.hibira.io/live-chat/w/v1.js), signed-in
 // visitors, view transitions, and realtime against a Pusher-compatible
 // server (HIBIRA_WS_HOST/PORT; HIBIRA_APP_ID, PUBLIC_HIBIRA_KEY, HIBIRA_SECRET).
 //
@@ -29,7 +29,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 const widgetRequests = [];
-await page.route('https://chat.hibira.io/**', (route) => {
+await page.route('https://api.hibira.io/**', (route) => {
   const url = route.request().url();
   if (url.endsWith('/w/v1.js')) {
     widgetRequests.push(url);
@@ -105,7 +105,7 @@ if (widget) {
 
 // 6. Static page loads for a visitor who is not signed in.
 const p2 = await browser.newPage({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
-await p2.route('https://chat.hibira.io/**', (route) =>
+await p2.route('https://api.hibira.io/**', (route) =>
   route.request().url().endsWith('/w/v1.js') && widget ? route.fulfill({ contentType: 'text/javascript', body: widget }) : route.fulfill({ status: 503, body: '{}' }),
 );
 await p2.goto(`${base}/about`);

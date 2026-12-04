@@ -3,7 +3,7 @@ import type { LiveChatOptions, LiveChatUserInput } from '../livechat.js';
 type Component<Props> = (props: Props) => any;
 
 export interface LiveChatProps extends Partial<LiveChatOptions> {
-  /** Live Chat origin; default https://chat.hibira.io. */
+  /** Live Chat's widget address; default https://api.hibira.io/live-chat (https://chat.hibira.io also works). */
   host?: string;
   /** Signs the visitor in; needs HIBIRA_LIVECHAT_IDENTITY_SECRET or `secret`. */
   user?: LiveChatUserInput | null;

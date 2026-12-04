@@ -1,12 +1,12 @@
 // Hibira Live Chat for Astro: the script that loads the widget
-// (https://chat.hibira.io/w/v1.js) with its data- attributes, opens it from
+// (https://api.hibira.io/live-chat/w/v1.js) with its data- attributes, opens it from
 // the page's own buttons and links, signs visitors in, and keeps it on the
 // page across Astro view transitions (<ClientRouter />).
 //
 // Runs in Node (the integration, components' frontmatter) and in workers:
 // only standard APIs.
 
-export const LIVECHAT_HOST = 'https://chat.hibira.io';
+export const LIVECHAT_HOST = 'https://api.hibira.io/live-chat';
 
 const WORKSPACE = /^ws_[A-Za-z0-9_-]{1,64}$/;
 const COLOR = /^#[0-9a-fA-F]{3,8}$/;
@@ -105,7 +105,7 @@ export function scriptJSON(value) {
  *
  * @param {object} o
  * @param {Record<string,string>} o.attributes from liveChatAttributes()
- * @param {string} [o.host] Live Chat origin, default https://chat.hibira.io
+ * @param {string} [o.host] Live Chat's widget address, default https://api.hibira.io/live-chat
  */
 export function liveChatLoader({ attributes, host = LIVECHAT_HOST } = {}) {
   const src = String(host).replace(/\/+$/, '') + '/w/v1.js';
